@@ -1,388 +1,392 @@
 # DSHA
 
 <p align="center">
-  <b>DeepSeek Harness 安卓启动器</b><br>
-  在手机上跑完整的 <a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-harness</a> —— 免 ROOT，免 Termux，装完即用
+  <b>DeepSeek Harness launcher for Android</b><br>
+  Run the full <a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-harness</a> on your phone — no ROOT, no Termux, works out of the box
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT"></a>
   <a href="https://github.com/DSH-APP/DSHA/releases/latest"><img src="https://img.shields.io/github/v/release/DSH-APP/DSHA?sort=date&color=blue" alt="release"></a>
   <a href="https://github.com/DSH-APP/DSHA/stargazers"><img src="https://img.shields.io/github/stars/DSH-APP/DSHA?style=flat" alt="stars"></a>
-  <img src="https://img.shields.io/badge/Android-6%2B%20%2F%2011%2B-3DDC84?logo=android&logoColor=white" alt="android">
+  <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white" alt="android">
   <img src="https://img.shields.io/badge/arch-arm64--v8a-lightgrey" alt="arch">
-  <a href="https://afdian.com/a/dsha_apk"><img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%B5%9E%E5%8A%A9-946CE6?logo=afdian&logoColor=white" alt="爱发电"></a>
-  <a href="https://qm.qq.com/q/N5aZSlnmgM"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-975836806-1EBAFC?logo=qq&logoColor=white" alt="QQ群"></a>
+  <a href="https://afdian.com/a/dsha_apk"><img src="https://img.shields.io/badge/Afdian-Sponsor-946CE6?logo=afdian&logoColor=white" alt="Afdian"></a>
 </p>
 
 <p align="center">
-  <a href="README.en.md">English</a> · <b>简体中文</b> · <a href="https://dsha.cc">官网 dsha.cc</a> · <a href="CHANGELOG.md">更新记录</a> · <a href="docs/security-model.md">安全模型</a> · <a href="AGENTS.md">AGENTS.md（给 AI / 开发者）</a>
+  <b>English</b> · <a href="README-zh.md">简体中文</a> · <a href="https://dsha.cc">dsha.cc</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="docs/security-model.md">Security model</a> · <a href="AGENTS.md">AGENTS.md (for AI / developers)</a>
 </p>
 
-> 🤖 下一个 AI / 开发者请先读 **[AGENTS.md](AGENTS.md)**（项目结构、启动契约、踩过的坑），不要先全库扫描。
+> 🤖 The next AI / developer should read **[AGENTS.md](AGENTS.md)** first (project layout, startup contract, known traps) instead of scanning the whole tree.
 
-> 正式版 **[v0.2.1-rc.2 · build190](https://github.com/DSH-APP/DSHA/releases/tag/v0.2.1-rc.2)**：虚拟屏、全局授权、新旧共存及移动 UI 更新。[中文文档索引](docs/documentation-index.md) · [English](docs/en/index.md)。
+> 🇨🇳 Chinese readers: the complete Simplified Chinese README is **[README-zh.md](README-zh.md)** — product intro, install steps, device channels and FAQ. This file (README.md) is the main English edition of the same document.
 
-## ❤️ 赞助商
+> Stable **[v0.2.2 · build357](https://github.com/DSH-APP/DSHA/releases/tag/v0.2.2)** (`0.2.2-20261111.0200-dsh0.2.2-rc.1`): same content as build356, shipped in the official asset layout (APK + full source). Full changes in [CHANGELOG.md](CHANGELOG.md).
+
+## ❤️ Sponsor
+
+Thanks to our sponsors for keeping this project maintained (in no particular order):
 
 <table>
 <tr>
 <td width="180"><a href="https://api-zeno.com"><img src="docs/sponsors/api-zeno.jpg" alt="API Zeno" width="150"></a></td>
-<td>感谢 <a href="https://api-zeno.com">API-Zeno</a> 赞助本项目！API-Zeno 汇集国内外主流 AI 模型，满足学习、创作、编程等需求。平台注重实际使用体验，提供操作指南、问题答疑与技术支持，支持在 DSHA 中接入使用。新用户注册即赠 5 元体验额度，欢迎体验！</td>
+<td>Thanks to <a href="https://api-zeno.com">API-Zeno</a> for sponsoring this project! API-Zeno brings together mainstream AI models from China and abroad for learning, content creation, coding and more. The platform focuses on real-world experience, offering user guides, Q&amp;A and technical support, and can be integrated into DSHA. New users get a ¥5 free credit on sign-up — come and try it!</td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td width="180"><a href="https://zdxjl.com/register?aff=WDYTNDJ5LT4X"><img src="docs/sponsors/lvluo.jpg" alt="绿萝中转站" width="150"></a></td>
-<td>感谢 <a href="https://zdxjl.com/register?aff=WDYTNDJ5LT4X">绿萝中转站</a> 赞助本项目！绿萝中转站是一个包含多种厂家模型的 AI 平台，多款主流大模型随开随用，写代码、生成图片等等都能在同一平台调用。国内外模型应有尽有，上新及时，服务周到，价格美丽。使用本链接注册可享受充值 105% 优惠。</td>
+<td width="180"><a href="https://zdxjl.com/register?aff=WDYTNDJ5LT4X"><img src="docs/sponsors/lvluo.jpg" alt="Lvluo Relay" width="150"></a></td>
+<td>Thanks to <a href="https://zdxjl.com/register?aff=WDYTNDJ5LT4X">绿萝中转站 (Lvluo Relay)</a> for sponsoring this project! Lvluo Relay is an AI platform covering models from many vendors: mainstream large models are ready to use on demand, and coding, image generation and more can all be called from one platform. Models from China and abroad are available, new releases land promptly, the service is attentive and the pricing is attractive. Registering through this link gives a 105% top-up bonus.</td>
 </tr>
 </table>
 
 <table>
 <tr>
 <td width="180"><a href="https://ai.onyxaxis.org/"><img src="docs/sponsors/axis-ai.jpg" alt="Axis AI" width="150"></a></td>
-<td>感谢 <a href="https://ai.onyxaxis.org/">Axis AI</a> 赞助本项目！Axis AI 是一个免费的公益 AI 平台，多款主流大模型随开随用，聊天、写代码、生成图片都能在同一平台内实现。</td>
+<td>Thanks to <a href="https://ai.onyxaxis.org/">Axis AI</a> for sponsoring this project! Axis AI is a free public-interest AI platform where multiple mainstream models are ready to use. Chat, write code, and generate images from one unified platform.</td>
 </tr>
 </table>
 
----
+If this project helps you, you can also support the maintainer on [Afdian](https://afdian.com/a/dsha_apk).
 
-## 这是什么
+## Current status
 
-DeepSeek Harness（`@deepseek-ai/dsh`）是 DeepSeek 官方的 agent harness，类 Claude Code。
-它是为 glibc Linux 写的，直接在安卓上跑会撞上一堆事：原生模块编译不过、`link(2)` 被
-SELinux 挡住、沙箱起不来、前端按桌面布局排版。
-
-**DSHA 把这些全部封在一个 APK 里。** 装 APK、准备环境、打开 Web UI —— 不需要 Termux、
-不需要 ROOT、不需要敲一行命令。里面是一个完整的 Ubuntu 环境：`apt` 能用、
-交互式 PTY 能用、需要编译的原生模块能装，跟你在服务器上用是同一套东西。
-
-由贡献者 [@ym2025szz](https://github.com/ym2025szz) 维护并发布，感谢原作者
-[@qiannianhuanxiang](https://github.com/qiannianhuanxiang) 和其他贡献者。
-
----
-
-## 下载
-
-当前正式版 **[v0.2.1-rc.2 · build190](https://github.com/DSH-APP/DSHA/releases/tag/v0.2.1-rc.2)** · Standard 标准版，Android 11+ / arm64 · **278.66 MiB**。
-
-[下载 APK](https://github.com/DSH-APP/DSHA/releases/download/v0.2.1-rc.2/dsha-0.2.1-rc.2.apk) · [SHA-256](https://github.com/DSH-APP/DSHA/releases/download/v0.2.1-rc.2/dsha-0.2.1-rc.2.apk.sha256) · [完整源码与固定离线构建输入](https://github.com/DSH-APP/DSHA/releases/download/v0.2.1-rc.2/DSHA-0.2.1-rc.2-20261022.2100-source.zip) · [发布说明](docs/releases/v0.2.1-rc.2-notes.md)
-
-- **新旧共存**：新版包名 `dsh.android.client`，可与旧版 `com.dsh.client` 并排安装；数据和授权独立，需要迁移时使用备份导出/恢复。同时运行两套服务仍可能遇到设备端口冲突。
-- **虚拟屏与全局授权**：实验性虚拟屏通过已授权的 ADB / Root / Shizuku 通道操作；确认策略支持全部手动、按应用和全部允许，仅控制 DSHA 确认，不代替系统授权或系统沙箱。
-- **环境与交互更新**：内置 DSH **0.2.1-rc.2**、移动 UI **3.2.1**，默认 **proot**、可选 **proroot**；修复插件启动/管理、局域网与登录、键盘衔接和后台恢复等路径，会话单击切换。画中画**默认关闭**，由用户主动开启。
-- **备份与数据保护**：一键备份/导出，保留用户数据；移除危险的彻底重装，外置工作区内容保留。
-
-完整版本名 `0.2.1-rc.2-20261022.2100-dsh0.2.1-rc.2` / code190，E7E3 正式签名、非调试。保留 APK 原版本字符串，本次发布为 **GitHub 正式版 / Latest**。本次提供 Standard APK；旧 Low 发布保留，不新增 Low APK。
-
-### 开始使用
-
-1. 安装标准版 APK，首次启动准备内置离线环境。
-2. 解压完成进入主页，Web 在后台启动；就绪后进入 Web UI，在网页中配置模型。
-3. 从旧包迁移请先导出备份，再在新包恢复；以后同包覆盖更新前，请先正常停止 DSH。
-
-精确 APK 已在 Android 13 对两种运行时、旧会话、插件状态及立即息屏启动做有限检查；页面延迟仍有波动，不承诺所有机型普遍提速或完整 Doze/功耗验收。详见[验证范围与已知限制](docs/releases/v0.2.1-rc.2-notes.md)。[下载校验](docs/download-verification.md)；官网与应用内更新清单独立于本次 GitHub 发布。
-
-<details>
-<summary>历史版本介绍（原文保留）</summary>
-
-下表属于上一 build170 版本的比较说明；v1.1.10 及更早的 Release 正文和历史标签继续保留。
-
-| 以前发布的版本 | 本版主要增加 |
+| Item | Value |
 |---|---|
-| [v0.1.7-rc2 / 147，上一正式版](https://github.com/DSH-APP/DSHA/releases/tag/v0.1.7-rc2) | DSH 0.1.7 → 0.2.0 rc2、移动 UI 3.0.3 → 3.0.5，以及上面的文件、草稿、ADB、shell、插件和备份改进。 |
-| [v0.1.5-rc2 / 129](https://github.com/DSH-APP/DSHA/releases/tag/v0.1.5-rc2) | 还累积加入自动备份、独立应急、按需录音、PiP、Standard 实验性虚拟屏及受管更新改进。 |
-| [v1.1.10 及更早版本](https://github.com/DSH-APP/DSHA/releases/tag/v1.1.10) | 已转为双 APK、受管 Ubuntu/DSH 更新与宿主备份恢复；完整直接升级矩阵尚未重新验证，原版说明保留在历史标签。 |
+| App name | **DSHA** (test variant: `DSHA Test`) |
+| Version | `0.2.2-20261111.0200-dsh0.2.2-rc.1` |
+| versionCode | 357 |
+| Package | `dsh.android.client` (test variant `dsh.android.client.SunsetRNE`) |
+| Signing | Historical release certificate, SHA-256 `e7e3a31a75946f2669194c972b3dd0c9aea3fc7c50a8b885d2dee710b22a53f5` |
+| System | Android 11+ (API 30) / arm64-v8a; **Android 10 and below are no longer supported** |
+| Bundled environment | Ubuntu 24.04 arm64 · Node.js 24 · pnpm 10.34.5 · DSH 0.2.2-rc.1 · mobile UI 3.3.5 |
+| Runtime | proot by default, proroot optional (device-dependent) |
+| UI languages | 10: zh / zh-Hant / en / ru / ja / ko / ar / pt / la / fr |
+| Main branch | `main` |
+| License | MIT (inherited from the original) |
 
-</details>
+## What this is
 
----
+DeepSeek Harness (`@deepseek-ai/dsh`) is DeepSeek's official agent harness, written for glibc Linux. Running it directly on Android hits a wall of problems: native modules don't compile, `link(2)` is blocked by SELinux, the sandbox won't start, and the frontend lays out for a desktop.
 
-## 为什么是 DSHA
+**DSHA packs all of that into one APK.** On first launch it unpacks and verifies a bundled offline environment, then opens the main screen while the web server starts in the background; open the Web UI to configure providers, models and API keys. No Termux, no ROOT, not a single shell command. Inside is a complete Ubuntu environment: `apt` works, an interactive PTY works, native modules that need compiling can be installed — the same setup you would use on a server.
 
-|  | 说明 |
-|---|---|
-| 🚫 **零命令行门槛** | 内置离线 Ubuntu rootfs，APK 装完就能用。不装 Termux、不配 pkg、不敲命令 |
-| 🐧 **完整 glibc 环境** | 不是裁剪版：`apt` / PTY / 原生模块 / Python / git 都在。上游插件不用改就能跑 |
-| ⚙️ **双运行时选择** | 默认proot、可选proroot；实际性能取决于设备、I/O、缓存和插件，不以历史异条件样本给引擎排名 |
-| 🔌 **手机就是 agent 的手** | 无障碍 + ADB 免 Shizuku 直连 + 独立虚拟屏：读屏、点按、装应用、跑自动化，全部内置 |
-| 💾 **导出后迁移数据** | “数据与备份”导出无需密码的 `.tar.gz`；数据位置可在存储指南查看，本机副本不保证卸载后存续 |
-| 🩺 **坏了能自己说清哪坏了** | 组件级自检 + 按需修补 + 启动诊断 + 独立应急 DSH；Web 起不来时直接点名是哪个插件 |
+This repository is DSHA's main repository (the official release line): it descends from [@qiannianhuanxiang](https://github.com/qiannianhuanxiang)'s original DSHA and incorporates community work on the terminal, device capabilities and the mobile UI. Releases use the official `dsh.android.client` identity with the historical E7E3 certificate; the old Mod package `io.github.sunsetrne.dsha` remains a coexisting historical identity. Thanks to the original author and all contributors.
 
----
+## Identities and coexistence
 
-## 核心模块
-
-### ① 装机与环境
-
-| 能力 | 说明 |
-|---|---|
-| 内置离线 rootfs | Ubuntu 24.04 (noble) arm64 打进 APK，无网也能完成环境部署 |
-| 六步安装流水线 | 解压 → 基础工具 → Node.js → pnpm → dsh → 补丁，每步先探测再执行、装完即校验；只修失败项，不从头重来 |
-| 分步重装 / 更新 | rootfs、工具、Node、harness 相互独立，可单独重装，不重复下载 |
-| 双装机路径 | 预构建包与源码构建都支持，源码路径自动处理 node-pty 等原生模块编译 |
-| 离线工具链 | curl / git / Python / 证书随包锁定版本（`packages.lock.json`），不依赖用户先跑 `apt` |
-| 镜像与网络 | apt 源官方 / 中科大镜像自动回退；DNS 三模式（auto / 强制 IPv4 / 系统原生），AAAA 被拒时仅重试解析、不重放 HTTP 请求 |
-| 基础环境版本化 | Ubuntu 基础环境独立编号；界面更新不重建环境，普通 dsh 更新不递增基础版本 |
-
-### ② 运行时
-
-| 能力 | 说明 |
-|---|---|
-| proroot / proot 双运行时 | 默认稳定的 proot；可在“配置”选择 proroot，实际兼容结果依机型 |
-| 性能证据 | 有同台有限样本，设备、缓存和插件状态影响明显；见[性能记录](docs/performance-startup-20261022.md)，不作为普遍引擎排名 |
-| 有限兼容回退 | proroot 在鉴权前明确退出且无插件故障时，确认 guest 退出后仅重试一次 proot；慢启动不触发回退 |
-| Node.js 24 + pnpm 10 | 与上游一致的运行环境，随包锁版本 |
-| 分包更新 | Ubuntu 与 dsh 运行时在 APK 内分包；冷安装两份都解压，局部更新只读 dsh 包 |
-| 受管更新试运行 | 新环境先在隔离区真实启动、验证端口 / 鉴权 / 会话读写 / 插件加载，全过后才切换提交，失败自动回切 |
-| 前台服务 + 看门狗 | 通知栏可见运行状态；Web 掉了自动拉起，不用手动重启 |
-| 慢启动保护 | 等待鉴权不设强杀时限（60 秒仅提示），看门狗不会把慢启动当故障误杀 |
-
-### ③ 数据与备份
-
-| 能力 | 说明 |
-|---|---|
-| 数据位置与迁移 | “数据与备份 → 存储指南”查看实际位置；升级保留当前数据，卸载前请导出需要保留的内容 |
-| v5 备份与导出 | 新导出为无需密码的 `.tar.gz` 完整性归档；内部自动副本仍加密，旧加密原件读取仍需原密码 |
-| 自动备份计划 | 默认开启：每天指定时间 / 每隔 1–168 小时 / 停止 DSH 后，三种模式；运行中自动延后不打断工作；保留最近 3 份已验证副本 |
-| 分范围备份 | 全量 / 只对话 / 只插件 / 只设置任选，恢复时只覆盖对应内容 |
-| 换机恢复 | 导出实际对话、附件、设置及用户插件，先校验摘要和范围再预检恢复，保留当前内容与冲突原件 |
-| 凭据不进备份 | 桥 token 整文件排除；`.credentials.yaml` 字段级剔除本机密钥、保留用户 API key |
-| 兼容旧备份 | 先完整认证/摘要核验再预检；未知或依赖不完整时如实提示。系统插件由当前 APK 重建，用户原件继续保留 |
-| 会话损坏隔离 | 坏掉的会话文件挪到 `corrupt-backup` 可取回，不让一个坏文件卡住整个 Web |
-| 覆盖更新自动清理 | 升级后闲时清理可再生缓存与多余旧副本；保留至少两份健康前代，改过的原件不动 |
-| 外置工作区保护 | 彻底重装与完整格式化已移除；维护只断开外置引用，保留其文件和备份 |
-
-### ④ 设备能力（让 agent 真正操作这台手机）
-
-agent 通过本机 `127.0.0.1:3090` 桥调用以下能力（token 门控，`/app/help` 有完整端点清单）：
-
-| 能力 | 说明 |
-|---|---|
-| 屏幕操作 | **无障碍服务实现，不需要 ADB**：读屏结构化输出（带可点击区域坐标）、按文字 / 坐标点按、输入、按键、滑动、截屏存 PNG |
-| 独立虚拟屏（实验） | Standard / Android 11+，先授权 ADB、Shizuku 或 Root 任一通道，再到虚拟屏页面创建屏幕；仅开启无障碍不会创建虚拟屏，详见[开启说明](docs/virtual-screen-guide.md) |
-| ADB 无线直连 | 内置无线配对（TLS 1.3-PSK + SPAKE2）与保活，**不需要 Shizuku**，重启手机自动恢复 |
-| Shizuku / Root 通道 | 备用设备命令通道，与 ADB 同受命令白名单约束 |
-| 与用户交互 | 系统通知、App 内提示、震动（长任务叫醒用户）、弹窗三选项征询、分享 / 打开链接 |
-| 文件交换 | 读目录 / 文本文件、导出产物到 `Download/DSHA`；凭据区（`.dsh` / `.ssh` / `.android`）读写均被拒绝 |
-| 传感器与位置 | 光线 / 加速度 / 陀螺仪 / 磁力计 / 气压 / 步数 / 定位 / 手电筒 —— 默认关闭，逐项授权 |
-| 剪贴板 | 读写剪贴板（受系统前台限制） |
-| 危险命令守门人 | 设备命令始终走白名单解析：格式化 / 分区 / SELinux / 系统属性等直接拒绝；不认识的命令不放行；拦截返回 `[POLICY_BLOCKED]` 而不是弹「仍然允许」 |
-| 短信读取 | 独立敏感能力，仅限严格只读查询，默认每条确认，授权可撤销、不随备份迁移 |
-
-### ⑤ 终端
-
-| 能力 | 说明 |
-|---|---|
-| 真 PTY 终端 | Termux terminal-emulator JNI 实现：vim / htop / tmux 等全屏 TUI 可用 |
-| 手机键盘补偿 | 扩展键行（Ctrl / Alt / Esc / 方向键 / Tab），双指缩放调字号 |
-| 多标签 | 多会话并存，跨切页 / 旋转 / 语言切换保持进程与状态 |
-| 简易终端兜底 | PTY 在个别机型异常时可切回简易终端，会话保留在后台 |
-
-### ⑥ Web UI 与访问
-
-| 能力 | 说明 |
-|---|---|
-| 双内核 | Standard 用系统 WebView；Low 内置 GeckoView 143，不受系统 WebView 版本拖累 |
-| 移动端适配 | 内置 [dsh-web-mobile](https://github.com/mexiaosqwq/dsh-web-mobile) **3.2.1**（MIT），保留手机快捷键和窄屏适配，修复焦点、弹窗及插件卡片 |
-| 画中画 | 默认关闭，用户主动开启后使用 PiP 小窗；正常返回与后台恢复保留同代网页实例 |
-| 高刷与省电 | 按用户上限请求刷新率，空闲交还系统；实际帧率依设备和系统，不把请求成功当作性能证明 |
-| 深浅色与多语言 | 深色 / 浅色 / 跟随系统；简体中文 / English，默认跟随系统语言 |
-| 局域网访问 | 电脑 / 平板浏览器直接用手机上的 dsh。token 鉴权 fail-closed，命中后回设 `SameSite=Strict` Cookie，不让 token 随外链泄漏 |
-| 老浏览器兼容 | 自动注入 `AbortSignal.any/timeout` 与 `crypto.randomUUID` polyfill（局域网 HTTP 下必需） |
-| 流式悬浮条 | AI 输出像歌词一样贴在屏幕顶部，工具调用翻译成人话；底色 / 透明度 / 行数可调；危险命令可直接在悬浮条上批准 |
-| 端口可配 | Web 端口自定义，冲突自动回退并说明 |
-
-### ⑦ 插件生态
-
-| 能力 | 说明 |
-|---|---|
-| 插件管理 | 安装 / 更新 / 启停 / 删除 / 搜索 / 排序，全在 App 内；配合官网 [dsha.cc](https://dsha.cc) 插件目录与社区插件 |
-| 多样安装方式 | GitHub 简写 / tree / blob / archive / Release 链接、HTTPS 压缩包直链、本地导入（按内容识别格式）、终端 `dsha-plugin install` |
-| 多下载源 | 自动择源，支持 npm 官方源与 npmmirror，更新检查多路并发、锁定版本复用缓存、失败有限回退 |
-| 依赖与事务 | 随包 pnpm 10.34.5，允许未锁定依赖解析、生命周期脚本和 pnpmfile；记录实际锁与目录摘要，拒绝归档越界并保留回切原件 |
-| 安装后自动启用 | 包格式、路径、依赖与摘要检查后自动提交并启用；用户主动禁用和安全模式意图保持，详见[插件说明](docs/plugins.md) |
-| 硬依赖自动改造 | 插件写死的服务依赖就地改成运行时注入 —— 一个插件不拖挂整棵插件树 |
-| 内置插件保护 | 内置插件不可删除；用户禁用过的，升级后保持禁用；配置可导入导出 |
-
-主要内置插件包括：`dsh-web-mobile`（移动端适配）、`dsh-status-overlay`（悬浮条）、
-`dsh-task-notifier`（回合完成通知）、`dsh-device-shell-guide`（设备能力引导）、
-`dsh-computer-use-android`（Android Computer Use）、`dsh-tool-vscreen`（虚拟屏工具）、
-`dsh-auto-review`（官方实验性 Auto review 入口）。
-
-### ⑧ 可靠性与应急
-
-| 能力 | 说明 |
-|---|---|
-| 安装与修复页 | 检查全部六项组件并按需修复（证书 / npm 异常、DNS、会话写入补丁等），只处理失败项 |
-| 诊断报告 | 环境检查 + 失败日志可导出；启动诊断保存阶段、实际插件错误与退出码，最近五次脱敏留存 |
-| 启动恢复 | 明确的启动 / 插件故障自动进入恢复页；安全启动用独立 profile 只加载官方基础组件，原配置与插件开关保留 |
-| 配置快照 | 配置变更前自动留快照（三份健康 + 三份修复前），坏了能回滚 |
-| 插件故障人话诊断 | Web 起不来时直接说「是插件 X、它要的服务不存在、点这里修」，而不是甩一屏 Node 堆栈 |
-| 独立应急 DSH | 正式环境损坏时进入独立应急环境：独立运行根、只读诊断先行，写入修复需原生逐步确认 |
-| 脚本增量热更新 | 关键脚本可从 GitHub 增量更新并**离线验签**（公钥内置，签名不符整批拒绝），不必等新 APK |
-
-### ⑨ 安全（默认最小权限）
-
-| 层面 | 做法 |
-|---|---|
-| 什么权限都不给也能用 | 最小配置（不给 ADB、不给文件权限、不开局域网）下 DSHA 照常跑 dsh；每项能力默认关闭、随时撤销 |
-| API key | Android Keystore + AES/GCM，密钥不出 Keystore；失败不清空旧密文 |
-| 设备命令 | 白名单始终开启，Root / Shizuku / ADB 三通道同一套策略，应用停止前逐个核验归属，防 PID 复用误伤 |
-| 桥凭据护栏 | `/app/export`、`/app/readfile` 拒绝凭据区路径，有规范化与 canonical path 检查；已知 Root 递归 READ 子链接缺口见安全文档，不视为完整隔离 |
-| 无遥测 | 不上传任何日志或使用数据；更新、插件下载、模型调用之外不发起网络请求 |
-| 诚实披露 | 已知弱点（无内核级沙箱、历史明文备份、签名密钥待轮换等）在文档里直接列出 |
-
-👉 每项权限到底暴露了什么、agent 碰得到手机的哪些部分，见 **[安全模型](docs/security-model.md)**。
-
----
-
-## 与同类方案的关系
-
-安卓上跑 dsh 目前有两条路，各有代价，说清楚比互相贴标签有用：
-
-| | **容器派**（DSHA 走这条） | **Termux bootstrap 派** |
+| Identity | Package | Notes |
 |---|---|---|
-| 做法 | proot/proroot + 完整 glibc rootfs | 用 Termux 的包在 Android bionic 上裸跑 |
-| 装机 | 装 APK 就完事 | 装 Termux → 敲命令 → 装工具链 |
-| 环境 | 完整 Ubuntu，`apt` 与原生模块随便用 | 需要为 bionic 逐个打补丁 / 重编 |
-| 开销 | 存在系统调用与文件 I/O 转译开销，实际耗时依设备与场景 | 无容器层，理论最快 |
-| 沙箱 | 两边都受限 | 两边都受限 |
+| Stable (default) | `dsh.android.client` | Current release; E7E3 certificate, in-place upgrade for historical stable builds |
+| Test variant | `dsh.android.client.SunsetRNE` | Coexists with the stable app, separate data and grants |
+| Old Mod | `io.github.sunsetrne.dsha` | Historical Mod identity (A4B0 certificate), only for legacy packages and coexistence checks |
+| Older still | `com.dsh.client` | Earlier package name; legacy data can be migrated via export/restore |
 
----
+Multiple identities can coexist on one phone, but **data, system grants and accessibility switches are not inherited**. Migration goes through the in-app "Data & backup" export → import. Running two web servers at once can still hit port conflicts.
 
-## 已知限制
+## Download and install
 
-诚实列出来，省得你装完才发现：
+Current stable **[v0.2.2 · build357](https://github.com/DSH-APP/DSHA/releases/tag/v0.2.2)**, Standard build, Android 11+ / arm64, APK roughly **302 MiB** (the bundled Ubuntu environment).
 
-| 项目 | 状态 | 说明 |
+[Download APK](https://github.com/DSH-APP/DSHA/releases/latest) · SHA-256 and the full source archive are in that release's assets · [download verification](docs/download-verification.md)
+
+Assets: `dsha-0.2.2.apk`, `dsha-0.2.2.apk.sha256`, `DSHA-0.2.2-20261111.0200-source.zip` and its `.sha256`; release notes and build receipts in the [v0.2.2 release](https://github.com/DSH-APP/DSHA/releases/tag/v0.2.2).
+
+### Getting started
+
+1. Install the APK matching your signing identity; the first launch unpacks and verifies the offline environment (time depends on device I/O).
+2. Once the environment is ready, the main screen opens and the web server starts in the background; the main screen shows progress and results.
+3. Open the Web UI and configure provider, model and API key in the web settings.
+
+### Migration
+
+- **Upgrading the stable app**: same package, same signature, install over it. Stop DSH normally before upgrading; data is preserved.
+- **From the old Mod package**: export from "Data & backup" in the old app, then import in the stable app; device grants and accessibility must be re-enabled.
+- **From the older `com.dsh.client`**: likewise export/import; grants are never inherited across package names.
+
+## Why DSHA
+
+| | Details |
+|---|---|
+| 🚫 **Zero command line** | A bundled offline Ubuntu rootfs: install the APK and go. No Termux, no `pkg`, no commands |
+| 🐧 **Full glibc environment** | Not a trimmed build: `apt` / PTY / native modules / Python / git are all there. Upstream plugins run unmodified |
+| ⚙️ **Two runtimes** | proot by default, proroot optional; real-world speed depends on device, I/O, cache and plugins — we don't rank engines from historical samples |
+| 🔌 **The phone is the agent's hands** | Accessibility + ADB without Shizuku + an independent virtual screen: read the screen, tap, install apps, run automation — all built in |
+| 💾 **Export, then migrate** | "Data & backup" exports a password-free `.tar.gz`; the storage guide shows where data lives, and local copies are not guaranteed to survive uninstall |
+| 🩺 **It can tell you what broke** | Per-component self-check, targeted repair, startup diagnostics and an independent recovery DSH; when the web UI won't start it names the plugin |
+
+## Core modules
+
+### ① Install and environment
+
+| Capability | Details |
+|---|---|
+| Bundled offline rootfs | Ubuntu 24.04 (noble) arm64 inside the APK, so setup completes without a network |
+| Six-step install pipeline | Unpack → base tools → Node.js → pnpm → dsh → patches; each step probes first, runs, then verifies. Only failed steps are retried |
+| Stepwise reinstall / update | Rootfs, tools, Node and harness are independent and can be reinstalled separately without re-downloading |
+| Two install paths | Prebuilt bundle and source build both supported; the source path compiles native modules such as node-pty |
+| Offline toolchain | curl / git / Python / certificates pinned by `packages.lock.json`; no need to run `apt` first |
+| Mirrors and networking | apt falls back between the official and USTC mirrors; three DNS modes (auto / force IPv4 / native), and on rejected AAAA records it retries resolution only, never the HTTP request |
+| Versioned base environment | The Ubuntu base has its own version; UI updates don't rebuild the environment and ordinary dsh updates don't bump the base version |
+| Reproducible inputs | Offline rootfs, DSH runtime and Ubuntu tools ship as public release assets pinned by SHA-256 in `ci/sunset-inputs.lock.json`; a clone can restore them and build |
+
+### ② Runtime
+
+| Capability | Details |
+|---|---|
+| proroot / proot | Stable proot by default; proroot selectable in "Configuration", compatibility varies by device |
+| Performance evidence | Same-device samples only; device, cache and plugin state dominate — see [performance notes](docs/performance-startup-20261022.md). Not a general engine ranking |
+| Bounded fallback | If proroot exits before authentication with no plugin fault, proot is retried exactly once after the guest is confirmed gone; slow startups never trigger it |
+| Node.js 24 + pnpm 10.34.5 | Same runtime as upstream, pinned with the package |
+| Split updates | Ubuntu and the dsh runtime are separate APK assets; cold install unpacks both, partial updates only read the dsh bundle |
+| Trial run for managed updates | A new environment is really started in isolation — ports, auth, session read/write, plugin loading — before it is committed; failure rolls back |
+| Foreground service + watchdog | Run state visible in the notification shade; if the web process dies it is restarted automatically |
+| Slow-start protection | Waiting for authentication has no hard kill deadline (60 s is just a hint); the watchdog won't mistake a slow start for a crash |
+
+### ③ Data and backup
+
+| Capability | Details |
+|---|---|
+| Data location and migration | "Data & backup → storage guide" shows the real paths; upgrades keep data, export anything you need before uninstalling |
+| v5 backup and export | User exports are **password-free** `.tar.gz` integrity archives; internal automatic copies stay encrypted, and old encrypted originals still need their password |
+| Automatic backup schedule | On by default: daily at a set time / every 1–168 hours / after DSH stops; postponed while running, never interrupting work; the last 3 verified copies are kept |
+| Scoped backups | Full / conversations only / plugins only / settings only; restore only touches the matching scope |
+| Moving to a new phone | Exports real conversations, attachments, settings and user plugins; verifies digest and scope before prechecking a restore, keeping current content and conflicting originals |
+| Credentials excluded | The bridge token file is excluded entirely; `.credentials.yaml` has machine keys stripped field-by-field while user API keys are kept |
+| Legacy backups | Full authentication/digest verification before precheck; system plugins are rebuilt from the current APK, user originals are preserved |
+| Corrupt session isolation | Broken session files are moved to `corrupt-backup` and can be recovered; one bad file doesn't block the whole web UI |
+| Post-upgrade cleanup | Regenerable caches and extra old copies are cleaned when idle; at least two healthy predecessors are kept and modified originals are never deleted |
+| External workspace protection | Full formatting is retired; maintenance only detaches the reference and keeps the files and their backups |
+
+### ④ Device capabilities (the agent actually operating the phone)
+
+The agent calls these through the local `127.0.0.1:3090` bridge (token-gated; `/app/help` lists every endpoint):
+
+| Capability | Details |
+|---|---|
+| Screen control | **Accessibility service, no ADB needed**: structured dumps with tappable bounds, tap by text or coordinates, input, keys, swipe, screenshots to PNG |
+| Independent virtual screen (experimental) | Standard / Android 11+; authorize ADB, Shizuku or Root first, then create the screen on the virtual-screen page. Accessibility alone does not create it — see [architecture](docs/virtual-screen-architecture.md) |
+| Privileged physical screen (experimental) | Phase A: operate the physical main display through the managed `app_process` entry; off by default, revocable, valid only during the current phone task. Enable under "Device permissions → privileged execution"; see [core notes](docs/privileged-screen-core.md) |
+| ADB over Wi-Fi | Built-in wireless pairing (TLS 1.3-PSK + SPAKE2) and keepalive, **no Shizuku required**; reconnects after reboot |
+| Shizuku / Root | Alternative device command channels, under the same command allowlist as ADB |
+| Root command three-state policy | Strict (default allowlist), relaxed (blocks irreversible operations), fully relaxed; applies to the Root channel only — Shizuku and ADB stay strict |
+| Cross-app files (SAF) | The user grants folders one by one via the system document picker; writes and deletes need confirmation, write-only trees are rejected outright |
+| User interaction | System notifications, in-app toasts, vibration (to wake the user on long tasks), three-option dialogs, share / open links |
+| File exchange | Read directories and text files, export artifacts to `Download/DSHA`; credential areas (`.dsh` / `.ssh` / `.android`) are refused for both read and write |
+| Sensors and location | Light / accelerometer / gyroscope / magnetometer / barometer / step counter / location / torch — off by default, granted per item |
+| Clipboard | Read and write (subject to system foreground limits) |
+| Dangerous command gatekeeper | Device commands always go through allowlist parsing: format / partition / SELinux / system property writes are refused, unknown commands are not run, blocked calls return `[POLICY_BLOCKED]` with no "allow anyway" button |
+| SMS reading | Independent sensitive capability, strict read-only queries, confirmation per call by default, revocable and not restored from backups |
+
+### ⑤ Terminal
+
+| Capability | Details |
+|---|---|
+| Real PTY | Termux terminal-emulator JNI: vim / htop / tmux and other full-screen TUIs work |
+| Phone keyboard compensation | Extra key row (Ctrl / Alt / Esc / arrows / Tab), pinch to change font size |
+| Multiple tabs | Several sessions at once; processes and state survive page switches, rotation and language changes |
+| Session sidebar | Three-state and landscape-compressed layouts; switching sessions doesn't lose output |
+| Output panel | "More…" panel with preview / copy / share / save, so long output doesn't flood the screen |
+| Simple terminal fallback | On devices where PTY misbehaves, fall back to the simple terminal with sessions kept in the background |
+
+### ⑥ Web UI and access
+
+| Capability | Details |
+|---|---|
+| Single Standard line | System WebView engine; the `low` compatibility line and GeckoView are gone |
+| Mobile adaptation | Bundled [dsh-web-mobile](https://github.com/mexiaosqwq/dsh-web-mobile) **3.3.5** (MIT) with phone shortcuts and narrow-screen layout |
+| Picture-in-picture | Off by default, enabled by the user; normal back navigation and background restore keep the same web instance |
+| Refresh rate and power | Requests up to the user's cap and hands control back to the system when idle; actual frame rate depends on device and OS |
+| Theme and languages | Dark / light / follow system; 10 UI languages, following the system language by default |
+| LAN access | Use the phone's dsh from a computer or tablet browser. Token auth is fail-closed, then a `SameSite=Strict` cookie is set so the token doesn't leak through links |
+| Old-browser compatibility | Injects `AbortSignal.any/timeout` and `crypto.randomUUID` polyfills (needed over LAN HTTP) |
+| Streaming overlay | AI output pinned to the top of the screen like lyrics, tool calls translated into plain language; colours, opacity and line count adjustable; dangerous commands can be approved there |
+| Live activities | Task status on the island (live activities / Dynamic Island) plus multi-select and custom answers in notifications, built in |
+| Configurable port | Custom web port with automatic fallback and a clear message on conflict |
+
+### ⑦ Plugin ecosystem
+
+| Capability | Details |
+|---|---|
+| Plugin management | Install / update / enable / disable / delete / search / sort, all in the app; combined with the [dsha.cc](https://dsha.cc) plugin directory and community plugins |
+| Many install sources | GitHub shorthand / tree / blob / archive / release links, HTTPS tarball URLs, local import (format detected by content), `dsha-plugin install` in the terminal |
+| Multiple download sources | Automatic source selection, npm official and npmmirror, concurrent update checks, pinned versions reuse cache, bounded fallback |
+| Dependencies and transactions | Bundled pnpm 10.34.5; unlocked dependency resolution, lifecycle scripts and pnpmfiles are allowed; actual lock and directory digests are recorded, archive traversal rejected and originals kept for rollback |
+| Auto-enable after install | After package format, path, dependency and digest checks it is committed and enabled; user-disabled and safe-mode intent is preserved — see [plugins](docs/plugins.md) |
+| Hard-dependency rewriting | Service dependencies hard-coded by a plugin are injected at runtime, so one plugin doesn't drag the whole plugin tree |
+| Built-in plugin protection | Built-in plugins cannot be deleted; ones disabled by the user stay disabled after upgrade; configuration can be imported/exported |
+
+Main built-in plugins: `dsh-web-mobile` (mobile adaptation), `dsh-status-overlay` (overlay bar),
+`dsh-task-notifier` (turn-completion notifications), `dsh-device-shell-guide` (device capability guide),
+`dsh-computer-use-android` (Android Computer Use), `dsh-tool-vscreen` (virtual-screen tool),
+`dsh-launch-target` (launch target), `dsh-fs-read-hint` / `dsh-fs-search-scope` (read hints and search scope),
+`dsh-auto-review` (official experimental auto-review entry).
+
+### ⑧ Reliability and recovery
+
+| Capability | Details |
+|---|---|
+| Install and repair page | Checks all six components and repairs only what failed (certificates / npm, DNS, session-write patches, …) |
+| Diagnostics | Environment check plus failure logs can be exported; startup diagnostics keep stage, actual plugin errors and exit codes, with the last five runs retained and redacted |
+| Startup recovery | Clear startup / plugin failures enter the recovery page; safe start uses an isolated profile with only official base components, keeping configuration and plugin switches |
+| Configuration snapshots | A snapshot is taken before each change (three healthy + three pre-repair), so a broken config can be rolled back |
+| Plain-language plugin diagnosis | When the web UI won't start it says "it's plugin X, the service it needs is missing, tap here to fix" instead of dumping a Node stack trace |
+| Independent recovery DSH | If the main environment is damaged, enter a separate recovery environment: independent root, read-only diagnostics first, writes require step-by-step native confirmation |
+| Script hot updates | Key scripts can be updated incrementally from GitHub with **offline signature verification** (public key built in; a bad signature rejects the whole batch) without waiting for a new APK |
+
+### ⑨ Security (least privilege by default)
+
+| Area | Approach |
+|---|---|
+| Works with no permissions at all | With the minimal configuration (no ADB, no file permission, no LAN) DSHA still runs dsh; every capability is off by default and revocable |
+| API keys | Android Keystore + AES/GCM, key never leaves the Keystore; a failure never silently wipes the old ciphertext |
+| Device commands | The allowlist is always on; Root / Shizuku / ADB share one policy, and Root adds strict / relaxed / full tiers while the SMS gate stays in all three |
+| Bridge credential guard | `/app/export` and `/app/readfile` refuse credential areas, with normalisation and canonical-path checks; the known recursive-READ gap is documented and not claimed as full isolation |
+| No telemetry | No logs or usage data are uploaded; no network requests beyond updates, plugin downloads and model calls |
+| Honest disclosure | Known weaknesses (no kernel-level sandbox, historical plaintext backups, signing key rotation pending, …) are listed in the docs |
+
+👉 For exactly what each permission exposes and which parts of the phone the agent can reach, see the **[security model](docs/security-model.md)**.
+
+## How it compares
+
+There are two ways to run dsh on Android; each has a cost, and spelling them out beats trading labels:
+
+| | **Container approach** (DSHA) | **Termux bootstrap approach** |
 |---|---|---|
-| 架构 | ⚠️ 仅 arm64-v8a | 32 位与 x86 设备不支持 |
-| 系统 | ✅ Standard 11+ / Low 6+ | 老系统部分能力受系统限制（无线配对需 11+ 等，见 [android-low](docs/android-low.md)） |
-| 包体 | ⚠️ 本次 Standard 278.66 MiB | 内置完整 Ubuntu 环境的代价，换来的是免下载、免命令行 |
-| bash 工具 | ✅ 可用 | 完整 Ubuntu 的 bash，agent 跑 shell 命令没有限制 |
-| bash 的**沙箱隔离** | ⚠️ 不可用 | bubblewrap 要 unprivileged user namespace，Android sepolicy 不给 —— 容器派和 Termux 派都一样绕不过。约束靠 dsh 的权限档位：默认 `danger-full-access`，可在配置页改成 `workspace-write` 或 `read-only`。请自行判断风险 |
-| 卓易通 / 鸿蒙 anco | ❓ 未验证 | 理论可行，尚无真机回归 |
-| 悬浮条 | ⚠️ 需要授权 | 用 `TYPE_APPLICATION_OVERLAY` 自绘；免 ROOT 拿不到真正的「状态栏歌词」接口 |
-| 数据位置 | ⚠️ 需要文件权限 | 「所有文件访问」被拒时数据留在私有目录，卸载即丢（自检会明确告知当前状态） |
+| Method | proot/proroot + a full glibc rootfs | Termux packages running bare on Android bionic |
+| Setup | Install an APK and you're done | Install Termux → run commands → install a toolchain |
+| Environment | Full Ubuntu, `apt` and native modules just work | Patch / rebuild per package for bionic |
+| Overhead | Syscall and file I/O translation cost; real timings depend on device and workload | No container layer, theoretically fastest |
+| Sandboxing | Both are limited | Both are limited |
 
----
+## Known limitations
 
-## 架构
+| Item | Status | Notes |
+|---|---|---|
+| Architecture | ⚠️ arm64-v8a only | 32-bit and x86 devices are not supported |
+| System | ⚠️ Android 11+ (API 30) | Android 10 and below are unsupported; ROM permission, background and power policies vary widely |
+| Package size | ⚠️ ~302 MiB for this release | The price of bundling a full Ubuntu environment; the payoff is no downloads and no command line |
+| bash tool | ✅ Available | Full Ubuntu bash; the agent can run shell commands without restriction |
+| bash **sandboxing** | ⚠️ Not available | bubblewrap needs unprivileged user namespaces, which Android sepolicy denies — neither approach escapes this. Constrain via dsh permission tiers: `danger-full-access` is the default; switch to `workspace-write` or `read-only` in the configuration page. Judge the risk yourself |
+| Overlay bar | ⚠️ Needs a grant | Drawn with `TYPE_APPLICATION_OVERLAY`; without ROOT there is no real status-bar-lyrics API |
+| Data location | ⚠️ Needs file permission | If "all files access" is denied, data stays in the private directory and is lost on uninstall (the self-check states which mode you're in) |
+| Virtual screen / privileged execution | ⚠️ Needs grants | Depends on the OS version and native grant state; claims follow actual device evidence, not all devices are promised |
+| Desktop connection | ⚠️ Removed | The remote workspace capability is gone; phone control and local / LAN access remain |
+| Some vendor native deps | ⚠️ Not guaranteed | Some vendor native dependencies are not guaranteed to be reproducible from source; the first offline-environment unpack takes a while |
+| ZhuoYiTong / HarmonyOS anco | ❓ Unverified | Theoretically workable, no device regression yet |
+
+## Architecture
 
 ```
 ┌──────────────────────── APK ────────────────────────┐
-│ 原生 Android（Java 17 · Material3 · 单模块 :app）    │
-│  ├ 启动 / 安装修复 / 配置 / 工作区 / 插件 / 终端     │
-│  ├ 网页内核：系统 WebView（Standard）/ Gecko（Low）  │
-│  ├ 前台服务 + 看门狗 + 通知 + 画中画                 │
-│  ├ App 桥 :3090（无障碍 / 虚拟屏 / 交互 / 文件）     │
-│  ├ LAN 代理 :3081 · ADB / Shizuku / Root 设备通道    │
-│  └ 悬浮条（TYPE_APPLICATION_OVERLAY）                │
-├─────────────────────────────────────────────────────┤
-│ proot（默认）/ proroot（可选，依机型核验）           │
-├─────────────────────────────────────────────────────┤
-│ Ubuntu 24.04 arm64 · Node.js 24 · pnpm 10           │
-│  └ @deepseek-ai/dsh  →  Web UI :auto                │
-└─────────────────────────────────────────────────────┘
+│ Native Android (Java 17 · Material3 · single :app)   │
+│  ├ startup / install & repair / config / workspace   │
+│  ├ web engine: system WebView (the only Standard line)│
+│  ├ foreground service + watchdog + notifications + PiP│
+│  ├ App bridge :3090 (accessibility / vscreen / UI / SAF / files) │
+│  ├ LAN proxy :3081 · ADB / Shizuku / Root channels    │
+│  └ overlay bar (TYPE_APPLICATION_OVERLAY)             │
+├──────────────────────────────────────────────────────┤
+│ proot (default) / proroot (optional, device-checked) │
+├──────────────────────────────────────────────────────┤
+│ Ubuntu 24.04 arm64 · Node.js 24 · pnpm 10.34.5       │
+│  └ @deepseek-ai/dsh 0.2.2-rc.1 → Web UI :auto        │
+└──────────────────────────────────────────────────────┘
 ```
 
-数据：实际位置以“数据与备份 → 存储指南”为准；旧 `Documents/dshdata` 数据继续兼容读取。
-API key 由 Android Keystore 保护，本机密钥与自动副本不保证卸载后存续。
+Data: the actual location is shown in "Data & backup → storage guide"; legacy `Documents/dshdata` is still read.
+API keys are protected by Android Keystore; local keys and automatic copies are not guaranteed to survive uninstall. Ports and authentication are documented in [ports and networking](docs/ports-and-networking.md).
 
----
+## Device channels: ADB / Shizuku / Root
 
-## ADB 无线配对（设备 Shell 能力）
+For device commands the agent picks a single usable channel in the order **Root → Shizuku → ADB** (with Android 17+ and a verified ADB connection, ADB comes before Shizuku). Once chosen, a failure never replays on another channel. All three share the same command allowlist, while Android system grants and DSHA grants are checked separately. Full semantics in [docs/device-channels.md](docs/device-channels.md).
 
-配好之后 agent 就能直接操作这台手机，**不需要 Shizuku**。
+### ADB Wi-Fi pairing (recommended, no Shizuku)
 
-**首次配对（约 1 分钟）**
+Once paired, the agent can operate the phone directly, **without Shizuku and without ROOT**.
 
-1. 系统设置 →「关于手机」→ 连点「版本号」7 次开启开发者选项
-2. 开发者选项 → 打开「无线调试」
-3. 进入「无线调试」→「使用配对码配对设备」，记下 **IP:端口** 与 **6 位配对码**
-4. 回到 DSHA →「设备能力授权」页 → 填入 → 配对
+1. Settings → "About phone" → tap "Build number" 7 times to enable Developer options
+2. Developer options → enable "Wireless debugging"
+3. Enter "Wireless debugging" → "Pair device with pairing code", note the **IP:port** and the **6-digit code**
+4. Back in DSHA → "Device permissions" → enter them → pair
 
-> 无线调试的配对码需要 Android 11+；老系统可走 Shizuku / Root 通道，或直接用无障碍能力（读屏、点按、输入不需要任何配对）。
+> The pairing code requires Android 11+. From Android 17 on, a verified ADB connection is preferred over Shizuku.
 
-无线调试尚未开启时，“验证已有连接”可以先准备内置离线依赖；出现 `ADB_OFFLINE_READY` 仅表示依赖就绪。之后仍需打开无线调试并完成配对或连接验证。
+If wireless debugging isn't on yet, "verify existing connection" can prepare the bundled offline dependencies; `ADB_OFFLINE_READY` only means the dependencies are ready. You still need to turn on wireless debugging and pair or verify the connection.
 
-**配对之后**：DSHA 自己维护连接（保活 + 重连），重启手机后也会自动恢复，不用再操作。
+**After pairing**: DSHA maintains the connection itself (keepalive + reconnect) and restores it after a reboot; nothing more to do.
 
-**验证**：内置终端里跑 `adb shell id`，输出 `uid=2000(shell)` 即成功。
+**Verify**: run `adb shell id` in the built-in terminal; `uid=2000(shell)` means it worked.
 
-**让 agent 用起来**：把技能包复制到 agent 的技能目录：
+### Shizuku (or the compatible manager Stellar)
+
+If you don't want wireless debugging, use the Shizuku channel:
+
+1. Install [Shizuku](https://shizuku.rikka.app/) or a manager compatible with the Shizuku protocol such as [Stellar](https://github.com/roro2239/Stellar), then start the service there (with Stellar, also enable its "Shizuku compatibility layer").
+2. Back in DSHA → "Device permissions" → grant Shizuku, then allow DSHA in the manager's dialog.
+3. Verify: Shizuku shows connected in DSHA and `id` returns `uid=2000(shell)`.
+
+Standard API 13.1.5 / compatible API 12.2.0. A manager grant does not mean the execution service is ready; reconnects, timeouts and failures have their own budgets, and an unknown result is never replayed on another channel. Shizuku does not run SMS queries and does not carry relaxed-tier raw root commands.
+
+### Root
+
+Requires a real working `su` on the device (Magisk / KernelSU, …). Enable the Root switch under "Device permissions" and grant it; Root additionally has **strict / relaxed / fully relaxed** command tiers, which only affect what is blocked when running as root. The SMS gate stays in all three tiers.
+
+### Accessibility alone is enough for screen control
+
+Screen dumps, taps, typing, swipes and screenshots rely entirely on the accessibility service and **need no pairing at all**; only virtual screens, SMS reading and device commands require the channels above.
+
+## Building from source
+
+You need JDK 17, Node 24, Python 3.9+, Android SDK 37 and NDK 26. Pinned inputs are restored from public pre-release assets; toolchain and signing details are in [BUILD.md](BUILD.md) and [docs/fixed-build-inputs.md](docs/fixed-build-inputs.md).
 
 ```bash
-cp -r agent-skills/device-shell ~/.agents/skills/
-cp -r agent-skills/screen-ocr-operator ~/.agents/skills/
+python3 tools/ci-assets.py --url "$(python3 -c 'import json;print(json.load(open("ci/sunset-inputs.lock.json"))["url"])')" \
+  --sha256 "$(python3 -c 'import json;print(json.load(open("ci/sunset-inputs.lock.json"))["sha256"])')"
+python3 tools/run-host-tests.py --check-manifest
+python3 tools/run-host-tests.py --stage fast
+./gradlew :app:testStandardDebugUnitTest :app:lintStandardRelease
+./gradlew :app:assembleStandardRelease
 ```
 
-`device-shell` 覆盖 ADB / Shizuku / Root 三通道的命令用法；
-`screen-ocr-operator` 提供截屏 + OCR + 批量屏幕操作（无障碍读屏拿不到内容的 WebView / 游戏画面用）。
+On Windows use `gradlew.bat`; `bash build.sh` wraps the same commands. "Debug" in the test task name only denotes the test variant — no debug APK is built or installed. Signing keys, user data, device screenshots and logs never enter the repository. Stability gate: `python3 tools/verify-stability.py`.
 
----
+## Documentation
 
-## 构建
-
-本地构建需要 JDK 17、Android SDK（API 37）、NDK 26 与 Python 3.9+，详见 [BUILD.md](BUILD.md)：
-
-```bash
-bash build.sh                                # 默认构建 Standard Debug
-bash build.sh :app:assembleLowRelease        # 构建 Low Release
-bash build.sh :app:testStandardDebugUnitTest # 纯逻辑单测
-python tools/verify-stability.py             # 稳定性验收门禁
-```
-
-离线 rootfs 不提交 Git；发布流程（签名、门禁、真机验收、产物替换）见 [BUILD.md](BUILD.md) 与 [docs/releases/](docs/releases/)。
-
----
-
-## 文档索引
-
-| 文档 | 内容 |
+| Document | Contents |
 |---|---|
-| [AGENTS.md](AGENTS.md) | 项目结构、启动契约、技术约束与踩坑记录（AI / 新贡献者入口） |
-| [docs/security-model.md](docs/security-model.md) | 安全模型：每项权限的边界与已知弱点（[英文版](docs/security-model.en.md)） |
-| [docs/plugins.md](docs/plugins.md) | 插件安装与打包要求 |
-| [CHANGELOG.md](CHANGELOG.md) | 完整更新记录 |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | 路线图与「明确不做」清单 |
-| [docs/android-standard.md](docs/android-standard.md) / [android-low.md](docs/android-low.md) | 两版设备适配说明 |
-| [docs/releases/](docs/releases/) | 各版本发布与验收记录 |
+| [AGENTS.md](AGENTS.md) | Project layout, startup contract, technical constraints and traps (entry point for AI / new contributors) |
+| [docs/documentation-index.md](docs/documentation-index.md) | Full documentation index |
+| [docs/security-model.md](docs/security-model.md) | Security model: boundaries of every permission and known weaknesses |
+| [docs/device-permissions-architecture.md](docs/device-permissions-architecture.md) | Permission architecture: channels, native grants and execution-side guards |
+| [docs/plugins.md](docs/plugins.md) | Plugin installation and packaging requirements |
+| [docs/virtual-screen-architecture.md](docs/virtual-screen-architecture.md) | Virtual screen architecture, preconditions and input constraints |
+| [docs/privileged-screen-core.md](docs/privileged-screen-core.md) | Privileged physical-screen core (T130 Phase A) |
+| [docs/runtime-engines.md](docs/runtime-engines.md) | proot / proroot runtimes and known limits |
+| [docs/ports-and-networking.md](docs/ports-and-networking.md) | Ports, authentication and LAN |
+| [docs/backup-and-restore.md](docs/backup-and-restore.md) | Backup, restore and data locations |
+| [docs/fixed-build-inputs.md](docs/fixed-build-inputs.md) | Public assets for pinned build inputs and how to restore/upgrade them |
+| [docs/i18n-length-policy.md](docs/i18n-length-policy.md) | UI copy length budget and multilingual trimming rules |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Roadmap and the explicit "won't do" list |
+| [BUILD.md](BUILD.md) / [CONTRIBUTING.md](CONTRIBUTING.md) | Build, signing and contribution process |
+| [CHANGELOG.md](CHANGELOG.md) / [docs/releases/](docs/releases/) | Full changelog and per-release acceptance records |
 
-## 致谢
+## Acknowledgements
 
-- [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) —— 本体
-- [proroot](https://github.com/coderredlab/proroot) / [proot](https://github.com/termux/proot) —— 免 ROOT 容器（见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）
-- [Termux terminal-view / terminal-emulator](https://github.com/termux/termux-app)（Apache-2.0）—— PTY 终端
-- [dsh-web-mobile](https://github.com/mexiaosqwq/dsh-web-mobile) —— 内置移动端适配
-- [Shizuku](https://shizuku.rikka.app/) —— 备用设备命令通道
+- [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) — the harness itself
+- [proroot](https://github.com/coderredlab/proroot) / [proot](https://github.com/termux/proot) — rootless container (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md))
+- [Termux terminal-view / terminal-emulator](https://github.com/termux/termux-app) (Apache-2.0) — PTY terminal
+- [dsh-web-mobile](https://github.com/mexiaosqwq/dsh-web-mobile) — bundled mobile adaptation
+- [Shizuku](https://shizuku.rikka.app/) — alternative device command channel
 
-## 交流
+## Community and feedback
 
-QQ 群 **975836806** (二群)—— 测试版、问题反馈、插件交流。
-❗二群已满，请加一群❗
-★QQ 群**960636357** (老一群)现已扩容！
+- Prefer [GitHub Issues](https://github.com/DSH-APP/DSHA/issues) for problems and suggestions; include device model, Android version, APK version and reproduction steps.
+- Community chat: QQ group **975836806** (also linked from "About" in the app).
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting code; external PRs are reviewed line by line before merging.
 
-| 事宜 | 联系 |
-|---|---|
-| 项目主创（合作/授权/入伙） | QQ 2921185884 |
-| 现维护者（项目提议/反馈，或直接提 issue） | QQ 1876843459 |
-| Email | 1437ht@gmail.com |
+## License
 
-## 许可
-
-[MIT](LICENSE)。第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-## Star History
-
-<a href="https://github.com/DSH-APP/DSHA/stargazers">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/star-history-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/star-history.svg" />
-    <img alt="DSHA Star History" src="docs/star-history.svg" width="820" />
-  </picture>
-</a>
-
-<sub>由 [`tools/gen-star-history.py`](tools/gen-star-history.py) 每 12 小时读取 GitHub 星标时间并更新（[workflow](.github/workflows/star-history.yml)）。浅色、深色 SVG 保存在本仓库；曲线按当前仍保留的星标汇总。</sub>
+[MIT](LICENSE). Third-party licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
