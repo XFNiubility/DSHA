@@ -2,7 +2,7 @@ name: Auto Sync Upstream
 
 on:
   schedule:
-    # 每天 08:12 UTC（北京时间 16:12，避开整点高峰）
+    # 每天 08:12 UTC
     - cron: '12 8 * * *'
   workflow_dispatch:
 
@@ -55,9 +55,14 @@ jobs:
               runGit(`git merge upstream/${branch} --no-edit`, opt);
             } catch (e) {
               try { runGit('git merge --abort', quiet); } catch (_) {}
-              console.log(`SKIPPED: this fork has diverged from ${upstream}/${branch} and the merge conflicts.`);
-              console.log('Left untouched on purpose - no changes were pushed. Resolve manually if needed.');
-              return;
+              console.log('Merge conflicts detected, retrying with local-preferred strategy (-X ours)...');
+              try {
+                runGit(`git merge upstream/${branch} --no-edit -X ours`, opt);
+              } catch (e2) {
+                try { runGit('git merge --abort', quiet); } catch (_) {}
+                console.log('SKIPPED: merge conflicts remain, left untouched on purpose.');
+                return;
+              }
             }
 
             try {
